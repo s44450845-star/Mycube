@@ -415,7 +415,11 @@ function launchGame(){
         win._perfPatched=true;
       }
       if(!win._blurBlocked){
-        const sb=e=>{if(textInputBar.style.display==='flex')return;e.stopImmediatePropagation();e.preventDefault()};
+        const sb=e=>{
+          const active=doc.activeElement;
+          if(textInputBar.style.display==='flex'||(active&&(active.tagName==='INPUT'||active.tagName==='TEXTAREA')))return;
+          e.stopImmediatePropagation();e.preventDefault();
+        };
         win.addEventListener('blur',sb,true);doc.addEventListener('blur',sb,true);doc.addEventListener('focusout',sb,true);win._blurBlocked=true;
       }
       if(doc.head&&!doc.getElementById('hide-native-hud')){
@@ -458,17 +462,18 @@ function onSafeTouch(el,onD,onU){
 
 function sendTextToGame(str,pressEnterAfter=false){
   if(!cachedCanvas||!cachedDoc)return;
-  cachedCanvas.focus();
+  const target=cachedDoc.activeElement&&cachedDoc.activeElement!==cachedDoc.body?cachedDoc.activeElement:cachedCanvas;
+  if(target===cachedCanvas)cachedCanvas.focus();
   try{
     const pasteEv=new ClipboardEvent('paste',{clipboardData:new DataTransfer(),bubbles:true,cancelable:true});
-    pasteEv.clipboardData.setData('text/plain',str);cachedCanvas.dispatchEvent(pasteEv);cachedDoc.dispatchEvent(pasteEv);
+    pasteEv.clipboardData.setData('text/plain',str);target.dispatchEvent(pasteEv);cachedDoc.dispatchEvent(pasteEv);
   }catch(e){}
   for(const char of str){
     const code=char.charCodeAt(0);
-    cachedCanvas.dispatchEvent(new KeyboardEvent('keydown',{key:char,keyCode:code,which:code,charCode:code,bubbles:true}));
+    target.dispatchEvent(new KeyboardEvent('keydown',{key:char,keyCode:code,which:code,charCode:code,bubbles:true}));
     const kp=new KeyboardEvent('keypress',{key:char,keyCode:code,which:code,charCode:code,bubbles:true});
-    cachedCanvas.dispatchEvent(kp);cachedDoc.dispatchEvent(kp);
-    cachedCanvas.dispatchEvent(new KeyboardEvent('keyup',{key:char,keyCode:code,which:code,charCode:code,bubbles:true}));
+    target.dispatchEvent(kp);cachedDoc.dispatchEvent(kp);
+    target.dispatchEvent(new KeyboardEvent('keyup',{key:char,keyCode:code,which:code,charCode:code,bubbles:true}));
   }
   if(pressEnterAfter)setTimeout(()=>tapKey('Enter'),60);
 }
@@ -500,7 +505,10 @@ document.querySelectorAll('.hb-slot').forEach(s=>{
 
 function sendMouse(type,button=0,dx=0,dy=0){
   if(editMode||!cachedCanvas)return;
-  cachedCanvas.dispatchEvent(new MouseEvent(type,{bubbles:true,cancelable:true,view:cachedWin,clientX:Math.round(curX),clientY:Math.round(curY),movementX:Math.round(dx),movementY:Math.round(dy),button,buttons:type==='mouseup'?0:(button===2?2:1),shiftKey:sneakLocked,ctrlKey:sprintLocked}));
+  const cx=Math.round(curX),cy=Math.round(curY);
+  const elAtPoint=cachedDoc?cachedDoc.elementFromPoint(cx,cy):cachedCanvas;
+  const target=(elAtPoint&&elAtPoint!==cachedDoc.documentElement)?elAtPoint:cachedCanvas;
+  target.dispatchEvent(new MouseEvent(type,{bubbles:true,cancelable:true,view:cachedWin,clientX:cx,clientY:cy,movementX:Math.round(dx),movementY:Math.round(dy),button,buttons:type==='mouseup'?0:(button===2?2:1),shiftKey:sneakLocked,ctrlKey:sprintLocked}));
 }
 function updateCursorPos(){cursorEl.style.left=curX+'px';cursorEl.style.top=curY+'px'}
 function setMouseMode(state){
