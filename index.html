@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>MyCube — Играть в Minecraft онлайн и по сети</title>
+<title>MyCube — Песочница онлайн и по сети</title>
 <link rel="prefetch" href="game.html" as="document">
 <style>
 :root{--hud-scale:1;--hb-width:268px;--hb-height:34px}
@@ -108,7 +108,7 @@ input[type="range"]{width:100%;accent-color:#3fb950;height:22px}
       <div class="skin-box">
         <canvas id="skin-preview" width="8" height="8"></canvas>
         <div>
-          <div style="font-size:13px;font-weight:700" id="display-nick">Steve</div>
+          <div style="font-size:13px;font-weight:700" id="display-nick">Player</div>
           <label class="upload-skin-btn">📁 Загрузить скин (.png)<input type="file" id="skin-upload" accept="image/png" style="display:none"></label>
         </div>
       </div>
@@ -150,7 +150,7 @@ input[type="range"]{width:100%;accent-color:#3fb950;height:22px}
 
 <div id="loading-overlay">
   <div class="spinner"></div>
-  <div style="font-weight:700;font-size:16px">Запуск WASM-движка Minecraft...</div>
+  <div style="font-weight:700;font-size:16px">Запуск игрового движка...</div>
 </div>
 
 <div id="game-container">
@@ -188,9 +188,9 @@ input[type="range"]{width:100%;accent-color:#3fb950;height:22px}
       <button class="close-modal" id="btn-close-modal">✕</button>
     </div>
 
-    <div class="section-label">Производительность и чёткость мобов</div>
+    <div class="section-label">Производительность и чёткость</div>
     <div class="layout-actions" style="margin-bottom:6px;margin-top:0">
-      <div class="action-pill active-mode" id="perf-fast-btn">⚡ 20 TPS (MojLauncher)</div>
+      <div class="action-pill active-mode" id="perf-fast-btn">⚡ 20 TPS (Быстрый)</div>
       <div class="action-pill" id="perf-hd-btn">✨ HD Чёткость</div>
     </div>
     <div class="action-pill boost-btn" id="btn-boost-tps">🧹 Убрать лаги мобов в мире (Оптимизировать TPS)</div>
@@ -259,7 +259,7 @@ window.addEventListener('beforeunload',e=>{if(isGameRunning){e.preventDefault();
 if(localStorage.getItem('mc_ru_installed')==='1'){ruSetupBtn.classList.add('done');ruSetupBtn.textContent='✓ Русификатор настроен (нажми для повторной установки)'}
 
 function openRuSetup(){
-  if(confirm('1. Сначала нажми кнопку "Скачать русификатор (ru_pack.zip)" выше.\n2. Сейчас откроется чистый клиент (game.html).\n3. Зайди в Options -> Resource Packs -> Import Pack и выбери скачанный ru_pack.zip.\n4. Перенеси пак вправо (▶), нажми Done и вернись назад.\n\nОткрыть game.html?')){
+  if(confirm('1. Сначала нажми кнопку "Скачать русификатор (ru_pack.zip)" выше.\n2. Сейчас откроется клиент игры (game.html).\n3. Зайди в Options -> Resource Packs -> Import Pack и выбери скачанный ru_pack.zip.\n4. Перенеси пак вправо (▶), нажми Done и вернись назад.\n\nОткрыть game.html?')){
     localStorage.setItem('mc_ru_installed','1');
     window.location.href='game.html';
   }
@@ -284,7 +284,7 @@ nickInput.value=savedNick;displayNick.textContent=savedNick;
 const savedSkin=localStorage.getItem('mc_portal_skin');
 if(savedSkin)renderSkinFromDataUrl(savedSkin);else drawDefaultHead();
 
-nickInput.addEventListener('input',()=>{const v=nickInput.value.trim()||'Steve';displayNick.textContent=v;localStorage.setItem('mc_portal_nick',v)});
+nickInput.addEventListener('input',()=>{const v=nickInput.value.trim()||'Player';displayNick.textContent=v;localStorage.setItem('mc_portal_nick',v)});
 document.getElementById('skin-upload').addEventListener('change',e=>{
   const f=e.target.files[0];if(!f)return;
   const r=new FileReader();r.onload=ev=>{localStorage.setItem('mc_portal_skin',ev.target.result);renderSkinFromDataUrl(ev.target.result)};r.readAsDataURL(f);
@@ -408,7 +408,7 @@ function returnToPortal(){
 }
 
 function launchGame(){
-  const nick=nickInput.value.trim()||'Steve';
+  const nick=nickInput.value.trim()||'Player';
   try{localStorage.setItem('_eaglercraftX.p',JSON.stringify({username:nick}))}catch(e){}
   isGameRunning=true;portalScreen.style.display='none';loadingOverlay.style.display='flex';gameContainer.style.display='block';
   if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
