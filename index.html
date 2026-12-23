@@ -50,21 +50,18 @@ body{background:radial-gradient(circle at 50% 0%,#172338 0%,#0b0f17 75%);color:#
 .mj-btn{position:fixed;z-index:30;background:rgba(18,22,28,.75);border:1.5px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;transform:scale(var(--hud-scale));transform-origin:center;touch-action:none}
 .mj-btn:active,.mj-btn.active{background:rgba(46,160,67,.85);border-color:#fff}
 .top-bar{position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:35;display:flex;gap:4px}
-.top-btn{position:static;padding:4px 7px;font-size:11px;min-width:32px;height:28px;transform:none}
+.top-btn{position:static;padding:4px 7px;font-size:11px;min-width:30px;height:28px;transform:none}
 #btn-toggle-hud{right:8px;top:4px;width:34px;height:28px;font-size:14px;z-index:60;transform:none}
 .hud-hidden .hud-element{display:none!important}
 .draggable-control{touch-action:none}
 .edit-mode .draggable-control{outline:2px dashed #f59e0b!important;background:rgba(245,158,11,.25)!important;z-index:80!important}
-
 #joy-base{position:fixed;left:24px;bottom:24px;width:120px;height:120px;border-radius:50%;background:rgba(18,22,28,.55);border:2px solid rgba(255,255,255,.3);z-index:25;transform:scale(var(--hud-scale));touch-action:none}
 #joy-stick{position:absolute;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.75);border:2px solid #fff;left:35px;top:35px;pointer-events:none}
-
 #dpad-container{display:none;position:fixed;left:20px;bottom:20px;width:138px;height:138px;z-index:25;transform:scale(var(--hud-scale));transform-origin:center;touch-action:none}
 .dpad-btn{position:absolute;width:44px;height:44px;background:rgba(18,22,28,.72);border:1.5px solid rgba(255,255,255,.35);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;border-radius:8px}
 .dpad-btn:active,.dpad-btn.active{background:rgba(46,160,67,.85);border-color:#fff}
 #dp-up{left:47px;top:0}#dp-down{left:47px;bottom:0}#dp-left{left:0;top:47px}#dp-right{right:0;top:47px}
 #dp-center{display:none;left:67px;bottom:67px;width:44px;height:44px;font-size:10px;border-radius:8px;z-index:32}
-
 #btn-jump{right:24px;bottom:70px;width:60px;height:60px;border-radius:50%;font-size:18px}
 #btn-sneak{right:94px;bottom:24px;width:50px;height:50px;border-radius:50%;font-size:11px}
 #btn-inv{right:24px;bottom:14px;width:50px;height:44px;font-size:13px}
@@ -72,11 +69,14 @@ body{background:radial-gradient(circle at 50% 0%,#172338 0%,#0b0f17 75%);color:#
 #btn-use{right:158px;bottom:60px;width:56px;height:56px;border-radius:12px;font-size:11px;text-align:center}
 #btn-q{left:24px;top:44px;width:40px;height:34px}
 #btn-sprint{left:72px;top:44px;width:50px;height:34px;font-size:11px}
-
 #hotbar-overlay{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:var(--hb-width);height:var(--hb-height);z-index:28;display:grid;grid-template-columns:repeat(9,1fr);touch-action:none}
 .hb-slot{height:100%;background:transparent}
 #hotbar-overlay.calibrating .hb-slot{border:1px dashed rgba(74,222,128,.85);background:rgba(74,222,128,.15)}
-
+#text-input-bar{display:none;position:fixed;top:38px;left:50%;transform:translateX(-50%);width:min(480px,94vw);background:rgba(15,19,25,.97);border:1.5px solid #4ade80;border-radius:12px;padding:8px;z-index:120;gap:6px;align-items:center}
+#native-text-box{flex:1;background:#0b0f17;border:1px solid rgba(255,255,255,.25);color:#fff;padding:8px 10px;border-radius:8px;font-size:14px;user-select:text;-webkit-user-select:text}
+#native-text-box:focus{outline:none;border-color:#4ade80}
+.kb-send-btn{background:#22c55e;border:none;color:#000;font-weight:800;padding:8px 12px;border-radius:8px;font-size:12px;cursor:pointer}
+.kb-close-btn{background:#dc2626;border:none;color:#fff;font-weight:800;padding:8px 10px;border-radius:8px;font-size:12px;cursor:pointer}
 #settings-modal{display:none;position:fixed;top:40px;left:50%;transform:translateX(-50%);width:min(420px,92vw);max-height:82vh;overflow-y:auto;background:rgba(15,19,25,.95);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:14px;z-index:90;touch-action:pan-y}
 .modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.12)}
 .modal-title{font-size:15px;font-weight:700}
@@ -92,7 +92,8 @@ input[type="range"]{width:100%;accent-color:#3fb950;height:22px}
 .action-pill.editing{background:#d97706;border-color:#fbbf24;color:#000}
 .action-pill.exit-portal{background:rgba(220,38,38,.2);border-color:rgba(248,113,113,.45);color:#fca5a5;margin-top:8px}
 #edit-banner{display:none;position:fixed;top:40px;left:50%;transform:translateX(-50%);background:#d97706;color:#000;font-weight:800;font-size:12px;padding:6px 14px;border-radius:20px;z-index:95}
-#virtual-cursor{display:none;position:fixed;left:50%;top:50%;width:24px;height:24px;pointer-events:none;z-index:100;filter:drop-shadow(0 2px 3px rgba(0,0,0,.9))}
+#virtual-cursor{display:none;position:fixed;left:50%;top:50%;width:22px;height:22px;pointer-events:none;z-index:100;filter:drop-shadow(0 2px 3px rgba(0,0,0,.95));transition:transform .05s}
+#virtual-cursor.clicking{transform:scale(0.85)}
 </style>
 </head>
 <body>
@@ -175,9 +176,17 @@ input[type="range"]{width:100%;accent-color:#3fb950;height:22px}
     <div class="mj-btn top-btn" id="btn-f3">F3</div>
     <div class="mj-btn top-btn" id="btn-tab">TAB</div>
     <div class="mj-btn top-btn" id="btn-chat">ЧАТ</div>
+    <div class="mj-btn top-btn" id="btn-kb">⌨</div>
     <div class="mj-btn top-btn" id="btn-mouse">🖱 МЫШЬ</div>
     <div class="mj-btn top-btn" id="btn-fs">⛶</div>
     <div class="mj-btn top-btn" id="btn-settings">⚙</div>
+  </div>
+
+  <div id="text-input-bar">
+    <input type="text" id="native-text-box" placeholder="Введи текст, команду или код..." autocomplete="off">
+    <button class="kb-send-btn" id="kb-insert-btn">Вставить</button>
+    <button class="kb-send-btn" id="kb-enter-btn" style="background:#38bdf8">Enter ↵</button>
+    <button class="kb-close-btn" id="kb-close-btn">✕</button>
   </div>
 
   <div id="edit-banner">Перетащи кнопки пальцем • Нажми сюда, чтобы сохранить</div>
@@ -205,6 +214,10 @@ input[type="range"]{width:100%;accent-color:#3fb950;height:22px}
     <div class="slider-row">
       <div class="slider-top"><span>Чувствительность камеры</span><span id="sens-val">2.4</span></div>
       <input type="range" id="sens-slider" min="0.6" max="5.0" step="0.2" value="2.4">
+    </div>
+    <div class="slider-row">
+      <div class="slider-top"><span>Скорость курсора мыши</span><span id="mspeed-val">1.4</span></div>
+      <input type="range" id="mspeed-slider" min="0.6" max="3.0" step="0.1" value="1.4">
     </div>
     <div class="slider-row">
       <div class="slider-top"><span>Размер кнопок</span><span id="scale-val">100%</span></div>
@@ -249,28 +262,23 @@ input[type="range"]{width:100%;accent-color:#3fb950;height:22px}
   <div class="mj-btn hud-element draggable-control" id="btn-sneak">SHIFT</div>
   <div class="mj-btn hud-element draggable-control" id="btn-inv">••• (E)</div>
 </div>
-
 <script>
 const nickInput=document.getElementById('player-nick'),displayNick=document.getElementById('display-nick'),skinPreview=document.getElementById('skin-preview'),skinCtx=skinPreview.getContext('2d'),friendCodeInput=document.getElementById('friend-code'),ruSetupBtn=document.getElementById('ru-setup-btn');
 let isGameRunning=false;
 
 window.addEventListener('beforeunload',e=>{if(isGameRunning){e.preventDefault();e.returnValue=''}});
-
 if(localStorage.getItem('mc_ru_installed')==='1'){ruSetupBtn.classList.add('done');ruSetupBtn.textContent='✓ Русификатор настроен (нажми для повторной установки)'}
 
 function openRuSetup(){
-  if(confirm('1. Сначала нажми кнопку "Скачать русификатор (ru_pack.zip)" выше.\n2. Сейчас откроется клиент игры (game.html).\n3. Зайди в Options -> Resource Packs -> Import Pack и выбери скачанный ru_pack.zip.\n4. Перенеси пак вправо (▶), нажми Done и вернись назад.\n\nОткрыть game.html?')){
-    localStorage.setItem('mc_ru_installed','1');
-    window.location.href='game.html';
+  if(confirm('1. Сначала нажми "Скачать русификатор (ru_pack.zip)" выше.\n2. Откроется игра (game.html).\n3. Зайди в Options -> Resource Packs -> Import Pack и выбери ru_pack.zip.\n4. Перенеси пак вправо (▶), нажми Done и вернись назад.\n\nОткрыть game.html?')){
+    localStorage.setItem('mc_ru_installed','1');window.location.href='game.html';
   }
 }
 
 function drawDefaultHead(){
-  skinCtx.fillStyle='#b58667';skinCtx.fillRect(0,0,8,8);
-  skinCtx.fillStyle='#3b2718';skinCtx.fillRect(0,0,8,2);
+  skinCtx.fillStyle='#b58667';skinCtx.fillRect(0,0,8,8);skinCtx.fillStyle='#3b2718';skinCtx.fillRect(0,0,8,2);
   skinCtx.fillStyle='#ffffff';skinCtx.fillRect(1,4,2,1);skinCtx.fillRect(5,4,2,1);
-  skinCtx.fillStyle='#493896';skinCtx.fillRect(2,4,1,1);skinCtx.fillRect(5,4,1,1);
-  skinCtx.fillStyle='#6b4226';skinCtx.fillRect(3,6,2,1);
+  skinCtx.fillStyle='#493896';skinCtx.fillRect(2,4,1,1);skinCtx.fillRect(5,4,1,1);skinCtx.fillStyle='#6b4226';skinCtx.fillRect(3,6,2,1);
 }
 
 function renderSkinFromDataUrl(url){
@@ -293,12 +301,11 @@ document.getElementById('skin-upload').addEventListener('change',e=>{
 friendCodeInput.value=localStorage.getItem('mc_friend_code')||'';
 friendCodeInput.addEventListener('input',()=>localStorage.setItem('mc_friend_code',friendCodeInput.value.trim()));
 document.getElementById('copy-code-btn').addEventListener('click',()=>{
-  if(!friendCodeInput.value)return;
-  navigator.clipboard?.writeText(friendCodeInput.value);
+  if(!friendCodeInput.value)return;navigator.clipboard?.writeText(friendCodeInput.value);
   const b=document.getElementById('copy-code-btn');b.textContent='✓ ОК';setTimeout(()=>b.textContent='Копия',1200);
 });
 
-const portalScreen=document.getElementById('portal-screen'),gameContainer=document.getElementById('game-container'),loadingOverlay=document.getElementById('loading-overlay'),frame=document.getElementById('game-frame'),lookZone=document.getElementById('look-zone'),cursorEl=document.getElementById('virtual-cursor'),preloadStatus=document.getElementById('preload-status'),hotbarOverlay=document.getElementById('hotbar-overlay'),settingsModal=document.getElementById('settings-modal'),editBanner=document.getElementById('edit-banner'),joyBase=document.getElementById('joy-base'),joyStick=document.getElementById('joy-stick'),dpadContainer=document.getElementById('dpad-container'),dpCenterBtn=document.getElementById('dp-center'),sneakBtn=document.getElementById('btn-sneak'),sprintBtn=document.getElementById('btn-sprint');
+const portalScreen=document.getElementById('portal-screen'),gameContainer=document.getElementById('game-container'),loadingOverlay=document.getElementById('loading-overlay'),frame=document.getElementById('game-frame'),lookZone=document.getElementById('look-zone'),cursorEl=document.getElementById('virtual-cursor'),preloadStatus=document.getElementById('preload-status'),hotbarOverlay=document.getElementById('hotbar-overlay'),settingsModal=document.getElementById('settings-modal'),editBanner=document.getElementById('edit-banner'),joyBase=document.getElementById('joy-base'),joyStick=document.getElementById('joy-stick'),dpadContainer=document.getElementById('dpad-container'),dpCenterBtn=document.getElementById('dp-center'),sneakBtn=document.getElementById('btn-sneak'),sprintBtn=document.getElementById('btn-sprint'),textInputBar=document.getElementById('text-input-bar'),nativeTextBox=document.getElementById('native-text-box');
 
 let preloadedBlobUrl=null;
 fetch('game.html').then(r=>r.blob()).then(b=>{
@@ -308,84 +315,62 @@ fetch('game.html').then(r=>r.blob()).then(b=>{
 
 let mouseMode=false,hudHidden=false,editMode=false,sneakLocked=false,sprintLocked=false;
 let curX=window.innerWidth/2,curY=window.innerHeight/2;
-let lookSensitivity=parseFloat(localStorage.getItem('mc_sens'))||2.4;
-let hudScale=parseFloat(localStorage.getItem('mc_scale'))||1.0;
-let hbWidth=parseInt(localStorage.getItem('mc_hbw'),10)||268;
-let hbHeight=parseInt(localStorage.getItem('mc_hbh'),10)||34;
-let moveControlMode=localStorage.getItem('mc_move_mode')||'joystick';
-let perfMode=localStorage.getItem('mc_perf_mode')||'fast';
+let lookSensitivity=parseFloat(localStorage.getItem('mc_sens'))||2.4,mouseSpeed=parseFloat(localStorage.getItem('mc_mspeed'))||1.4,hudScale=parseFloat(localStorage.getItem('mc_scale'))||1.0;
+let hbWidth=parseInt(localStorage.getItem('mc_hbw'),10)||268,hbHeight=parseInt(localStorage.getItem('mc_hbh'),10)||34;
+let moveControlMode=localStorage.getItem('mc_move_mode')||'joystick',perfMode=localStorage.getItem('mc_perf_mode')||'fast';
 let calibTimer=null,cachedCanvas=null,cachedDoc=null,cachedWin=null;
 
 function applyPerfMode(mode){
-  perfMode=mode;
-  localStorage.setItem('mc_perf_mode',mode);
+  perfMode=mode;localStorage.setItem('mc_perf_mode',mode);
   document.getElementById('perf-fast-btn').classList.toggle('active-mode',mode==='fast');
   document.getElementById('perf-hd-btn').classList.toggle('active-mode',mode==='hd');
-  if(cachedWin){
-    try{
-      Object.defineProperty(cachedWin,'devicePixelRatio',{get:()=>mode==='fast'?1.0:Math.min(window.devicePixelRatio||1.5,1.75),configurable:true});
-      cachedWin.dispatchEvent(new Event('resize'));
-    }catch(e){}
-  }
+  if(cachedWin){try{Object.defineProperty(cachedWin,'devicePixelRatio',{get:()=>mode==='fast'?1.0:Math.min(window.devicePixelRatio||1.5,1.75),configurable:true});cachedWin.dispatchEvent(new Event('resize'))}catch(e){}}
 }
 document.getElementById('perf-fast-btn').addEventListener('click',()=>applyPerfMode('fast'));
 document.getElementById('perf-hd-btn').addEventListener('click',()=>applyPerfMode('hd'));
 
 function applyProfilePositions(mode){
-  document.querySelectorAll('.draggable-control').forEach(el=>{
-    el.style.left='';el.style.top='';el.style.right='';el.style.bottom='';
-  });
+  document.querySelectorAll('.draggable-control').forEach(el=>{el.style.left='';el.style.top='';el.style.right='';el.style.bottom=''});
   try{
-    const key=mode==='dpad'?'mc_hud_pos_dpad':'mc_hud_pos_joystick';
-    const savedPos=JSON.parse(localStorage.getItem(key)||'{}');
-    for(const[id,c]of Object.entries(savedPos)){
-      const el=document.getElementById(id);
-      if(el&&c){el.style.left=c.left;el.style.top=c.top;el.style.right='auto';el.style.bottom='auto'}
-    }
+    const savedPos=JSON.parse(localStorage.getItem(mode==='dpad'?'mc_hud_pos_dpad':'mc_hud_pos_joystick')||'{}');
+    for(const[id,c]of Object.entries(savedPos)){const el=document.getElementById(id);if(el&&c){el.style.left=c.left;el.style.top=c.top;el.style.right='auto';el.style.bottom='auto'}}
   }catch(e){}
 }
 
 function setMoveControlMode(mode){
-  moveControlMode=mode;
-  localStorage.setItem('mc_move_mode',mode);
+  moveControlMode=mode;localStorage.setItem('mc_move_mode',mode);
   const isDpad=mode==='dpad';
-  joyBase.style.display=isDpad?'none':'block';
-  dpadContainer.style.display=isDpad?'block':'none';
-  dpCenterBtn.style.display=isDpad?'flex':'none';
-  sneakBtn.style.display=isDpad?'none':'flex';
+  joyBase.style.display=isDpad?'none':'block';dpadContainer.style.display=isDpad?'block':'none';
+  dpCenterBtn.style.display=isDpad?'flex':'none';sneakBtn.style.display=isDpad?'none':'flex';
   document.getElementById('mode-joystick-btn').classList.toggle('active-mode',!isDpad);
   document.getElementById('mode-dpad-btn').classList.toggle('active-mode',isDpad);
   applyProfilePositions(mode);
 }
-
 document.getElementById('mode-joystick-btn').addEventListener('click',()=>setMoveControlMode('joystick'));
 document.getElementById('mode-dpad-btn').addEventListener('click',()=>setMoveControlMode('dpad'));
 
 function applySavedSettings(){
-  document.documentElement.style.setProperty('--hud-scale',hudScale);
-  document.documentElement.style.setProperty('--hb-width',hbWidth+'px');
-  document.documentElement.style.setProperty('--hb-height',hbHeight+'px');
+  document.documentElement.style.setProperty('--hud-scale',hudScale);document.documentElement.style.setProperty('--hb-width',hbWidth+'px');document.documentElement.style.setProperty('--hb-height',hbHeight+'px');
   document.getElementById('sens-slider').value=lookSensitivity;document.getElementById('sens-val').textContent=lookSensitivity.toFixed(1);
+  document.getElementById('mspeed-slider').value=mouseSpeed;document.getElementById('mspeed-val').textContent=mouseSpeed.toFixed(1);
   document.getElementById('scale-slider').value=hudScale;document.getElementById('scale-val').textContent=Math.round(hudScale*100)+'%';
   document.getElementById('hbw-slider').value=hbWidth;document.getElementById('hbw-val').textContent=hbWidth+' px';
   document.getElementById('hbh-slider').value=hbHeight;document.getElementById('hbh-val').textContent=hbHeight+' px';
-  applyPerfMode(perfMode);
-  setMoveControlMode(moveControlMode);
+  applyPerfMode(perfMode);setMoveControlMode(moveControlMode);
 }
 applySavedSettings();
 
 function showHotbarCalibration(){hotbarOverlay.classList.add('calibrating');clearTimeout(calibTimer);calibTimer=setTimeout(()=>hotbarOverlay.classList.remove('calibrating'),1200)}
 document.getElementById('sens-slider').addEventListener('input',e=>{lookSensitivity=parseFloat(e.target.value);document.getElementById('sens-val').textContent=lookSensitivity.toFixed(1);localStorage.setItem('mc_sens',lookSensitivity)});
+document.getElementById('mspeed-slider').addEventListener('input',e=>{mouseSpeed=parseFloat(e.target.value);document.getElementById('mspeed-val').textContent=mouseSpeed.toFixed(1);localStorage.setItem('mc_mspeed',mouseSpeed)});
 document.getElementById('scale-slider').addEventListener('input',e=>{hudScale=parseFloat(e.target.value);document.documentElement.style.setProperty('--hud-scale',hudScale);document.getElementById('scale-val').textContent=Math.round(hudScale*100)+'%';localStorage.setItem('mc_scale',hudScale)});
 document.getElementById('hbw-slider').addEventListener('input',e=>{hbWidth=parseInt(e.target.value,10);document.documentElement.style.setProperty('--hb-width',hbWidth+'px');document.getElementById('hbw-val').textContent=hbWidth+' px';localStorage.setItem('mc_hbw',hbWidth);showHotbarCalibration()});
 document.getElementById('hbh-slider').addEventListener('input',e=>{hbHeight=parseInt(e.target.value,10);document.documentElement.style.setProperty('--hb-height',hbHeight+'px');document.getElementById('hbh-val').textContent=hbHeight+' px';localStorage.setItem('mc_hbh',hbHeight);showHotbarCalibration()});
 
 function toggleEditMode(force){
   editMode=typeof force==='boolean'?force:!editMode;
-  gameContainer.classList.toggle('edit-mode',editMode);
-  document.getElementById('btn-edit-layout').classList.toggle('editing',editMode);
-  editBanner.style.display=editMode?'block':'none';
-  if(editMode)settingsModal.style.display='none';
+  gameContainer.classList.toggle('edit-mode',editMode);document.getElementById('btn-edit-layout').classList.toggle('editing',editMode);
+  editBanner.style.display=editMode?'block':'none';if(editMode)settingsModal.style.display='none';
 }
 
 document.querySelectorAll('.draggable-control').forEach(el=>{
@@ -400,8 +385,8 @@ function toggleHudVisibility(){hudHidden=!hudHidden;gameContainer.classList.togg
 
 function returnToPortal(){
   if(!confirm('Вернуться в главное меню портала? Убедись, что ты сохранил мир.'))return;
-  isGameRunning=false;settingsModal.style.display='none';
-  if(mouseMode)toggleMouseMode();if(editMode)toggleEditMode(false);
+  isGameRunning=false;settingsModal.style.display='none';textInputBar.style.display='none';
+  if(mouseMode)setMouseMode(false);if(editMode)toggleEditMode(false);
   frame.src='about:blank';cachedCanvas=null;cachedDoc=null;cachedWin=null;
   gameContainer.style.display='none';portalScreen.style.display='block';
   if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
@@ -420,21 +405,17 @@ function launchGame(){
       const win=frame.contentWindow,doc=frame.contentDocument;
       if(!win||!doc){requestAnimationFrame(initHook);return}
       cachedWin=win;cachedDoc=doc;
-
       if(!win._perfPatched){
         Object.defineProperty(win,'devicePixelRatio',{get:()=>perfMode==='fast'?1.0:Math.min(window.devicePixelRatio||1.5,1.75),configurable:true});
         const origGetCtx=win.HTMLCanvasElement.prototype.getContext;
         win.HTMLCanvasElement.prototype.getContext=function(type,attrs){
-          if(type==='webgl'||type==='webgl2'){
-            attrs=Object.assign({},attrs,{antialias:false,powerPreference:'high-performance',desynchronized:true});
-          }
+          if(type==='webgl'||type==='webgl2')attrs=Object.assign({},attrs,{antialias:false,powerPreference:'high-performance',desynchronized:true});
           return origGetCtx.call(this,type,attrs);
         };
         win._perfPatched=true;
       }
-
       if(!win._blurBlocked){
-        const sb=e=>{e.stopImmediatePropagation();e.preventDefault()};
+        const sb=e=>{if(textInputBar.style.display==='flex')return;e.stopImmediatePropagation();e.preventDefault()};
         win.addEventListener('blur',sb,true);doc.addEventListener('blur',sb,true);doc.addEventListener('focusout',sb,true);win._blurBlocked=true;
       }
       if(doc.head&&!doc.getElementById('hide-native-hud')){
@@ -455,37 +436,59 @@ function launchGame(){
   requestAnimationFrame(initHook);
 }
 
-const keyMap={KeyW:87,KeyA:65,KeyS:83,KeyD:68,Space:32,ShiftLeft:16,ControlLeft:17,KeyE:69,KeyQ:81,Escape:27,Enter:13,F1:112,F3:114,F5:116,Tab:9,KeyT:84,Digit1:49,Digit2:50,Digit3:51,Digit4:52,Digit5:53,Digit6:54,Digit7:55,Digit8:56,Digit9:57};
+const keyMap={KeyW:87,KeyA:65,KeyS:83,KeyD:68,Space:32,ShiftLeft:16,ControlLeft:17,KeyE:69,KeyQ:81,Escape:27,Enter:13,Backspace:8,F1:112,F3:114,F5:116,Tab:9,KeyT:84,Digit1:49,Digit2:50,Digit3:51,Digit4:52,Digit5:53,Digit6:54,Digit7:55,Digit8:56,Digit9:57};
 const pressedKeys=new Set();
 
 function setKey(code,isDown){
   if(editMode||!cachedCanvas||!cachedDoc)return;
-  if(isDown&&pressedKeys.has(code))return;
-  if(!isDown&&!pressedKeys.has(code))return;
+  if(isDown&&pressedKeys.has(code))return;if(!isDown&&!pressedKeys.has(code))return;
   if(isDown)pressedKeys.add(code);else pressedKeys.delete(code);
-  const kc=keyMap[code]||0;
-  let ch=code;if(code.startsWith('Key'))ch=code.replace('Key','').toLowerCase();else if(code.startsWith('Digit'))ch=code.replace('Digit','');
+  const kc=keyMap[code]||0;let ch=code;
+  if(code.startsWith('Key'))ch=code.replace('Key','').toLowerCase();else if(code.startsWith('Digit'))ch=code.replace('Digit','');
   const ev=new KeyboardEvent(isDown?'keydown':'keyup',{code,key:ch,keyCode:kc,which:kc,shiftKey:sneakLocked,ctrlKey:sprintLocked,bubbles:true,cancelable:true});
   cachedCanvas.dispatchEvent(ev);cachedDoc.dispatchEvent(ev);
 }
 function tapKey(code){setKey(code,true);setTimeout(()=>setKey(code,false),45)}
 
-function runChatCommand(cmd){
-  if(!cachedCanvas||!cachedDoc)return;
-  tapKey('KeyT');
-  setTimeout(()=>{
-    for(const char of cmd){
-      const ev=new KeyboardEvent('keypress',{key:char,charCode:char.charCodeAt(0),keyCode:char.charCodeAt(0),bubbles:true});
-      cachedCanvas.dispatchEvent(ev);
-      cachedDoc.dispatchEvent(ev);
-    }
-    setTimeout(()=>tapKey('Enter'),60);
-  },120);
+function onSafeTouch(el,onD,onU){
+  el.addEventListener('touchstart',e=>{if(editMode&&el.classList.contains('draggable-control'))return;e.preventDefault();e.stopPropagation();if(onD)onD()},{passive:false});
+  el.addEventListener('touchend',e=>{if(editMode&&el.classList.contains('draggable-control'))return;e.preventDefault();e.stopPropagation();if(onU)onU()},{passive:false});
+  el.addEventListener('touchcancel',e=>{if(editMode&&el.classList.contains('draggable-control'))return;e.preventDefault();e.stopPropagation();if(onU)onU()},{passive:false});
 }
 
+function sendTextToGame(str,pressEnterAfter=false){
+  if(!cachedCanvas||!cachedDoc)return;
+  cachedCanvas.focus();
+  try{
+    const pasteEv=new ClipboardEvent('paste',{clipboardData:new DataTransfer(),bubbles:true,cancelable:true});
+    pasteEv.clipboardData.setData('text/plain',str);cachedCanvas.dispatchEvent(pasteEv);cachedDoc.dispatchEvent(pasteEv);
+  }catch(e){}
+  for(const char of str){
+    const code=char.charCodeAt(0);
+    cachedCanvas.dispatchEvent(new KeyboardEvent('keydown',{key:char,keyCode:code,which:code,charCode:code,bubbles:true}));
+    const kp=new KeyboardEvent('keypress',{key:char,keyCode:code,which:code,charCode:code,bubbles:true});
+    cachedCanvas.dispatchEvent(kp);cachedDoc.dispatchEvent(kp);
+    cachedCanvas.dispatchEvent(new KeyboardEvent('keyup',{key:char,keyCode:code,which:code,charCode:code,bubbles:true}));
+  }
+  if(pressEnterAfter)setTimeout(()=>tapKey('Enter'),60);
+}
+
+function openKeyboardBar(openChatFirst=false){
+  if(openChatFirst)tapKey('KeyT');
+  textInputBar.style.display='flex';nativeTextBox.value='';
+  setTimeout(()=>nativeTextBox.focus(),60);
+}
+onSafeTouch(document.getElementById('btn-kb'),()=>openKeyboardBar(false));
+onSafeTouch(document.getElementById('btn-chat'),()=>openKeyboardBar(true));
+
+document.getElementById('kb-insert-btn').addEventListener('click',()=>{const v=nativeTextBox.value;textInputBar.style.display='none';if(v)sendTextToGame(v,false)});
+document.getElementById('kb-enter-btn').addEventListener('click',()=>{const v=nativeTextBox.value;textInputBar.style.display='none';if(v)sendTextToGame(v,true);else tapKey('Enter')});
+document.getElementById('kb-close-btn').addEventListener('click',()=>{textInputBar.style.display='none'});
+nativeTextBox.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const v=nativeTextBox.value;textInputBar.style.display='none';if(v)sendTextToGame(v,true);else tapKey('Enter')}});
+
+function runChatCommand(cmd){tapKey('KeyT');setTimeout(()=>sendTextToGame(cmd,true),120)}
 document.getElementById('btn-boost-tps').addEventListener('click',()=>{
-  settingsModal.style.display='none';
-  if(mouseMode)toggleMouseMode();
+  settingsModal.style.display='none';if(mouseMode)setMouseMode(false);
   runChatCommand('/gamerule randomTickSpeed 1');
   setTimeout(()=>runChatCommand('/gamerule maxEntityCramming 6'),450);
   setTimeout(()=>runChatCommand('/kill @e[type=!player,type=!item,type=!villager,distance=32..]'),900);
@@ -497,29 +500,59 @@ document.querySelectorAll('.hb-slot').forEach(s=>{
 
 function sendMouse(type,button=0,dx=0,dy=0){
   if(editMode||!cachedCanvas)return;
-  const ev=new MouseEvent(type,{bubbles:true,cancelable:true,view:cachedWin,clientX:Math.round(curX),clientY:Math.round(curY),movementX:Math.round(dx),movementY:Math.round(dy),button,buttons:type==='mouseup'?0:(button===2?2:1),shiftKey:sneakLocked,ctrlKey:sprintLocked});
-  cachedCanvas.dispatchEvent(ev);
+  cachedCanvas.dispatchEvent(new MouseEvent(type,{bubbles:true,cancelable:true,view:cachedWin,clientX:Math.round(curX),clientY:Math.round(curY),movementX:Math.round(dx),movementY:Math.round(dy),button,buttons:type==='mouseup'?0:(button===2?2:1),shiftKey:sneakLocked,ctrlKey:sprintLocked}));
 }
-
 function updateCursorPos(){cursorEl.style.left=curX+'px';cursorEl.style.top=curY+'px'}
-function toggleMouseMode(){
-  mouseMode=!mouseMode;const b=document.getElementById('btn-mouse');
-  if(mouseMode){curX=window.innerWidth/2;curY=window.innerHeight/2;updateCursorPos();cursorEl.style.display='block';b.classList.add('active');hotbarOverlay.style.pointerEvents='none'}
-  else{cursorEl.style.display='none';b.classList.remove('active');hotbarOverlay.style.pointerEvents='auto'}
+function setMouseMode(state){
+  mouseMode=typeof state==='boolean'?state:!mouseMode;const b=document.getElementById('btn-mouse');
+  if(mouseMode){
+    if(curX<=0||curX>=window.innerWidth||curY<=0||curY>=window.innerHeight){curX=window.innerWidth/2;curY=window.innerHeight/2}
+    updateCursorPos();cursorEl.style.display='block';b.classList.add('active');hotbarOverlay.style.pointerEvents='none';sendMouse('mousemove',0,0,0);
+  }else{cursorEl.style.display='none';b.classList.remove('active');hotbarOverlay.style.pointerEvents='auto'}
   if(cachedDoc)cachedDoc.dispatchEvent(new Event('pointerlockchange'));
 }
 
-let lookId=null,lx=0,ly=0;
-lookZone.addEventListener('touchstart',e=>{if(!editMode&&lookId===null&&e.changedTouches.length>0){const t=e.changedTouches[0];lookId=t.identifier;lx=t.clientX;ly=t.clientY}},{passive:true});
+let lookId=null,lx=0,ly=0,tapStartX=0,tapStartY=0,tapStartTime=0,isMouseDragging=false,holdTimer=null;
+lookZone.addEventListener('touchstart',e=>{
+  if(editMode||lookId!==null||e.changedTouches.length===0)return;
+  const t=e.changedTouches[0];lookId=t.identifier;lx=t.clientX;ly=t.clientY;tapStartX=t.clientX;tapStartY=t.clientY;tapStartTime=Date.now();isMouseDragging=false;
+  if(mouseMode){
+    clearTimeout(holdTimer);
+    holdTimer=setTimeout(()=>{if(lookId===t.identifier&&!isMouseDragging){isMouseDragging=true;cursorEl.classList.add('clicking');sendMouse('mousedown',0,0,0)}},240);
+  }
+},{passive:true});
+
 lookZone.addEventListener('touchmove',e=>{
   if(editMode)return;
-  for(let t of e.changedTouches){if(t.identifier===lookId){
-    const dx=(t.clientX-lx)*(mouseMode?1.3:lookSensitivity),dy=(t.clientY-ly)*(mouseMode?1.3:lookSensitivity);lx=t.clientX;ly=t.clientY;
-    if(mouseMode){curX=Math.max(0,Math.min(window.innerWidth,curX+dx));curY=Math.max(0,Math.min(window.innerHeight,curY+dy));updateCursorPos()}
-    sendMouse('mousemove',0,dx,dy);break;
-  }}
+  for(let t of e.changedTouches){
+    if(t.identifier===lookId){
+      const rawDx=t.clientX-lx,rawDy=t.clientY-ly;lx=t.clientX;ly=t.clientY;
+      if(!isMouseDragging&&Math.hypot(t.clientX-tapStartX,t.clientY-tapStartY)>10)clearTimeout(holdTimer);
+      if(mouseMode){
+        const dx=rawDx*mouseSpeed,dy=rawDy*mouseSpeed;
+        curX=Math.max(0,Math.min(window.innerWidth,curX+dx));curY=Math.max(0,Math.min(window.innerHeight,curY+dy));
+        updateCursorPos();sendMouse('mousemove',0,dx,dy);
+      }else sendMouse('mousemove',0,rawDx*lookSensitivity,rawDy*lookSensitivity);
+      break;
+    }
+  }
 },{passive:true});
-lookZone.addEventListener('touchend',e=>{for(let t of e.changedTouches)if(t.identifier===lookId){lookId=null;break}},{passive:true});
+
+lookZone.addEventListener('touchend',e=>{
+  for(let t of e.changedTouches){
+    if(t.identifier===lookId){
+      clearTimeout(holdTimer);
+      if(mouseMode){
+        if(isMouseDragging){isMouseDragging=false;cursorEl.classList.remove('clicking');sendMouse('mouseup',0,0,0)}
+        else if(Date.now()-tapStartTime<230&&Math.hypot(t.clientX-tapStartX,t.clientY-tapStartY)<12){
+          cursorEl.classList.add('clicking');sendMouse('mousedown',0,0,0);
+          setTimeout(()=>{sendMouse('mouseup',0,0,0);sendMouse('click',0,0,0);cursorEl.classList.remove('clicking')},35);
+        }
+      }
+      lookId=null;break;
+    }
+  }
+},{passive:true});
 
 let joyId=null,jcx=0,jcy=0;
 joyBase.addEventListener('touchstart',e=>{if(editMode)return;e.stopPropagation();if(joyId===null){const r=joyBase.getBoundingClientRect();jcx=r.left+r.width/2;jcy=r.top+r.height/2;joyId=e.changedTouches[0].identifier;updJoy(e.changedTouches[0])}},{passive:true});
@@ -534,20 +567,13 @@ function updJoy(t){
   if(dy<-36)setKey('ControlLeft',true);else if(!sprintLocked)setKey('ControlLeft',false);
 }
 
-function onSafeTouch(el,onD,onU){
-  el.addEventListener('touchstart',e=>{if(editMode&&el.classList.contains('draggable-control'))return;e.preventDefault();e.stopPropagation();if(onD)onD()},{passive:false});
-  el.addEventListener('touchend',e=>{if(editMode&&el.classList.contains('draggable-control'))return;e.preventDefault();e.stopPropagation();if(onU)onU()},{passive:false});
-  el.addEventListener('touchcancel',e=>{if(editMode&&el.classList.contains('draggable-control'))return;e.preventDefault();e.stopPropagation();if(onU)onU()},{passive:false});
-}
-
 function bindKeyBtn(id,code){onSafeTouch(document.getElementById(id),()=>setKey(code,true),()=>setKey(code,false))}
-
 bindKeyBtn('dp-up','KeyW');bindKeyBtn('dp-down','KeyS');bindKeyBtn('dp-left','KeyA');bindKeyBtn('dp-right','KeyD');
-bindKeyBtn('btn-jump','Space');bindKeyBtn('btn-f5','F5');bindKeyBtn('btn-f3','F3');bindKeyBtn('btn-tab','Tab');bindKeyBtn('btn-q','KeyQ');bindKeyBtn('btn-chat','KeyT');
+bindKeyBtn('btn-jump','Space');bindKeyBtn('btn-f5','F5');bindKeyBtn('btn-f3','F3');bindKeyBtn('btn-tab','Tab');bindKeyBtn('btn-q','KeyQ');
 
-onSafeTouch(document.getElementById('btn-esc'),()=>{setKey('Escape',true);if(!mouseMode)toggleMouseMode()},()=>setKey('Escape',false));
-onSafeTouch(document.getElementById('btn-inv'),()=>{setKey('KeyE',true);if(!mouseMode)toggleMouseMode()},()=>setKey('KeyE',false));
-onSafeTouch(document.getElementById('btn-mouse'),()=>toggleMouseMode());
+onSafeTouch(document.getElementById('btn-esc'),()=>{setKey('Escape',true);if(!mouseMode)setMouseMode(true)},()=>setKey('Escape',false));
+onSafeTouch(document.getElementById('btn-inv'),()=>{setKey('KeyE',true);setMouseMode(!mouseMode)},()=>setKey('KeyE',false));
+onSafeTouch(document.getElementById('btn-mouse'),()=>setMouseMode());
 onSafeTouch(document.getElementById('btn-fs'),()=>toggleFullscreen());
 onSafeTouch(document.getElementById('btn-toggle-hud'),()=>toggleHudVisibility());
 
@@ -559,28 +585,21 @@ editBanner.addEventListener('click',()=>toggleEditMode(false));
 document.getElementById('btn-back-portal').addEventListener('click',returnToPortal);
 
 function resetAllHudSettings(){
-  ['mc_hud_pos','mc_hud_pos_joystick','mc_hud_pos_dpad','mc_sens','mc_scale','mc_hbw','mc_hbh','mc_move_mode','mc_perf_mode'].forEach(k=>localStorage.removeItem(k));
-  lookSensitivity=2.4;hudScale=1.0;hbWidth=268;hbHeight=34;moveControlMode='joystick';perfMode='fast';
-  applySavedSettings();
-  hotbarOverlay.classList.remove('calibrating');
+  ['mc_hud_pos','mc_hud_pos_joystick','mc_hud_pos_dpad','mc_sens','mc_mspeed','mc_scale','mc_hbw','mc_hbh','mc_move_mode','mc_perf_mode'].forEach(k=>localStorage.removeItem(k));
+  lookSensitivity=2.4;mouseSpeed=1.4;hudScale=1.0;hbWidth=268;hbHeight=34;moveControlMode='joystick';perfMode='fast';
+  applySavedSettings();hotbarOverlay.classList.remove('calibrating');
   alert('✓ Все настройки управления и расположение кнопок сброшены до значений по умолчанию!');
 }
 document.getElementById('btn-reset-layout').addEventListener('click',resetAllHudSettings);
 
-function toggleSneak(){
-  sneakLocked=!sneakLocked;
-  setKey('ShiftLeft',sneakLocked);
-  sneakBtn.classList.toggle('active',sneakLocked);
-  dpCenterBtn.classList.toggle('active',sneakLocked);
-}
-onSafeTouch(sneakBtn,toggleSneak);
-onSafeTouch(dpCenterBtn,toggleSneak);
-
+function toggleSneak(){sneakLocked=!sneakLocked;setKey('ShiftLeft',sneakLocked);sneakBtn.classList.toggle('active',sneakLocked);dpCenterBtn.classList.toggle('active',sneakLocked)}
+onSafeTouch(sneakBtn,toggleSneak);onSafeTouch(dpCenterBtn,toggleSneak);
 onSafeTouch(sprintBtn,()=>{sprintLocked=!sprintLocked;setKey('ControlLeft',sprintLocked);sprintBtn.classList.toggle('active',sprintLocked)});
 
-function bindMouseBtn(id,btn){onSafeTouch(document.getElementById(id),()=>sendMouse('mousedown',btn),()=>{sendMouse('mouseup',btn);sendMouse('click',btn)})}
-bindMouseBtn('btn-atk',0);
-bindMouseBtn('btn-use',2);
+function bindMouseBtn(id,btn){
+  onSafeTouch(document.getElementById(id),()=>{if(mouseMode)cursorEl.classList.add('clicking');sendMouse('mousedown',btn)},()=>{sendMouse('mouseup',btn);sendMouse('click',btn);if(mouseMode)cursorEl.classList.remove('clicking')});
+}
+bindMouseBtn('btn-atk',0);bindMouseBtn('btn-use',2);
 </script>
 </body>
 </html>
