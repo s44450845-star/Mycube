@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>MyCube — Играть в Minecraft онлайн и по сети</title>
+<link rel="prefetch" href="game.html" as="document">
+<style>
+:root{--hud-scale:1;--hb-width:268px;--hb-height:34px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,sans-serif;user-select:none;-webkit-user-select:none}
+body{background:radial-gradient(circle at 50% 0%,#172338 0%,#0b0f17 75%);color:#fff;min-height:100vh;overflow-x:hidden}
+#portal-screen{max-width:960px;margin:0 auto;padding:16px 14px 32px}
+.navbar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(19,25,38,.88);border:1px solid rgba(255,255,255,.1);border-radius:14px;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}
+.brand-logo{width:32px;height:32px;background:linear-gradient(135deg,#4ade80,#15803d);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.brand span{color:#4ade80}
+.online-pill{display:flex;align-items:center;gap:6px;background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.4);color:#4ade80;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.dot{width:8px;height:8px;border-radius:50%;background:#4ade80}
+.portal-grid{display:grid;grid-template-columns:290px 1fr;gap:14px}
+@media(max-width:740px){.portal-grid{grid-template-columns:1fr}}
+.panel{background:#131926;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:16px}
+.panel-title{font-size:13px;font-weight:700;color:#94a3b8;text-transform:uppercase;margin-bottom:12px}
+.skin-box{display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.3);padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.06);margin-bottom:12px}
+#skin-preview{width:54px;height:54px;border-radius:10px;background:#1e293b;border:2px solid #4ade80;image-rendering:pixelated}
+.upload-skin-btn{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;margin-top:4px}
+.input-group{margin-bottom:12px}
+.input-group label{display:block;font-size:12px;color:#94a3b8;margin-bottom:5px}
+.text-input{width:100%;background:#0b0f17;border:1px solid rgba(255,255,255,.18);color:#fff;padding:9px 12px;border-radius:10px;font-size:14px;font-weight:600;user-select:text;-webkit-user-select:text}
+.text-input:focus{outline:none;border-color:#4ade80}
+.modes-list{display:flex;flex-direction:column;gap:10px}
+.mode-card{background:linear-gradient(135deg,rgba(30,41,59,.7),rgba(15,23,42,.9));border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mode-info h3{font-size:16px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.tag{font-size:11px;padding:2px 7px;border-radius:6px;background:rgba(59,130,246,.2);color:#60a5fa;font-weight:700}
+.tag.gold{background:rgba(234,179,8,.2);color:#facc15}
+.mode-info p{font-size:12px;color:#94a3b8;line-height:1.4}
+.play-card-btn{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:none;padding:11px 18px;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
+.friend-box{margin-top:12px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px}
+.friend-row{display:flex;gap:6px;margin-top:6px}
+.copy-btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;padding:0 12px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer}
+.ru-download-link{display:block;margin-top:10px;width:100%;background:rgba(34,197,94,.16);border:1px solid rgba(34,197,94,.45);color:#4ade80;padding:9px;border-radius:10px;font-size:12px;font-weight:700;text-align:center;text-decoration:none}
+.ru-helper-btn{margin-top:8px;width:100%;background:rgba(59,130,246,.14);border:1px solid rgba(59,130,246,.4);color:#93c5fd;padding:9px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer}
+.ru-helper-btn.done{background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.4);color:#4ade80}
+#preload-status{margin-top:10px;font-size:12px;color:#94a3b8;text-align:center}
+#loading-overlay{display:none;position:fixed;inset:0;background:#0d1117;z-index:200;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.spinner{width:40px;height:40px;border:4px solid rgba(63,185,80,.2);border-top-color:#3fb950;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#game-container{display:none;position:fixed;inset:0;width:100vw;height:100vh;background:#000;touch-action:none}
+#game-frame{width:100%;height:100%;border:none;image-rendering:pixelated}
+#look-zone{position:fixed;inset:0;z-index:10;touch-action:none}
+.mj-btn{position:fixed;z-index:30;background:rgba(18,22,28,.75);border:1.5px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;transform:scale(var(--hud-scale));transform-origin:center;touch-action:none}
+.mj-btn:active,.mj-btn.active{background:rgba(46,160,67,.85);border-color:#fff}
+.top-bar{position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:35;display:flex;gap:4px}
+.top-btn{position:static;padding:4px 7px;font-size:11px;min-width:32px;height:28px;transform:none}
+#btn-toggle-hud{right:8px;top:4px;width:34px;height:28px;font-size:14px;z-index:60;transform:none}
+.hud-hidden .hud-element{display:none!important}
+.draggable-control{touch-action:none}
+.edit-mode .draggable-control{outline:2px dashed #f59e0b!important;background:rgba(245,158,11,.25)!important;z-index:80!important}
+
+#joy-base{position:fixed;left:24px;bottom:24px;width:120px;height:120px;border-radius:50%;background:rgba(18,22,28,.55);border:2px solid rgba(255,255,255,.3);z-index:25;transform:scale(var(--hud-scale));touch-action:none}
+#joy-stick{position:absolute;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.75);border:2px solid #fff;left:35px;top:35px;pointer-events:none}
+
+#dpad-container{display:none;position:fixed;left:20px;bottom:20px;width:138px;height:138px;z-index:25;transform:scale(var(--hud-scale));transform-origin:center;touch-action:none}
+.dpad-btn{position:absolute;width:44px;height:44px;background:rgba(18,22,28,.72);border:1.5px solid rgba(255,255,255,.35);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;border-radius:8px}
+.dpad-btn:active,.dpad-btn.active{background:rgba(46,160,67,.85);border-color:#fff}
+#dp-up{left:47px;top:0}#dp-down{left:47px;bottom:0}#dp-left{left:0;top:47px}#dp-right{right:0;top:47px}
+#dp-center{display:none;left:67px;bottom:67px;width:44px;height:44px;font-size:10px;border-radius:8px;z-index:32}
+
+#btn-jump{right:24px;bottom:70px;width:60px;height:60px;border-radius:50%;font-size:18px}
+#btn-sneak{right:94px;bottom:24px;width:50px;height:50px;border-radius:50%;font-size:11px}
+#btn-inv{right:24px;bottom:14px;width:50px;height:44px;font-size:13px}
+#btn-atk{right:94px;bottom:90px;width:56px;height:56px;border-radius:12px;font-size:11px;text-align:center}
+#btn-use{right:158px;bottom:60px;width:56px;height:56px;border-radius:12px;font-size:11px;text-align:center}
+#btn-q{left:24px;top:44px;width:40px;height:34px}
+#btn-sprint{left:72px;top:44px;width:50px;height:34px;font-size:11px}
+
+#hotbar-overlay{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:var(--hb-width);height:var(--hb-height);z-index:28;display:grid;grid-template-columns:repeat(9,1fr);touch-action:none}
+.hb-slot{height:100%;background:transparent}
+#hotbar-overlay.calibrating .hb-slot{border:1px dashed rgba(74,222,128,.85);background:rgba(74,222,128,.15)}
+
+#settings-modal{display:none;position:fixed;top:40px;left:50%;transform:translateX(-50%);width:min(420px,92vw);max-height:82vh;overflow-y:auto;background:rgba(15,19,25,.95);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:14px;z-index:90;touch-action:pan-y}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.12)}
+.modal-title{font-size:15px;font-weight:700}
+.close-modal{background:#dc2626;border:none;color:#fff;width:26px;height:26px;border-radius:6px;font-weight:700;cursor:pointer}
+.section-label{font-size:11px;text-transform:uppercase;color:#8b949e;margin:8px 0 6px}
+.slider-row{margin-bottom:10px}
+.slider-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;color:#e6edf3}
+input[type="range"]{width:100%;accent-color:#3fb950;height:22px}
+.layout-actions{display:flex;gap:8px;margin-top:8px}
+.action-pill{flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:12px;font-weight:700;text-align:center;cursor:pointer}
+.action-pill.active-mode{background:#238636;border-color:#4ade80}
+.action-pill.boost-btn{background:rgba(234,179,8,.18);border-color:rgba(250,204,21,.5);color:#fde047;margin-top:8px}
+.action-pill.editing{background:#d97706;border-color:#fbbf24;color:#000}
+.action-pill.exit-portal{background:rgba(220,38,38,.2);border-color:rgba(248,113,113,.45);color:#fca5a5;margin-top:8px}
+#edit-banner{display:none;position:fixed;top:40px;left:50%;transform:translateX(-50%);background:#d97706;color:#000;font-weight:800;font-size:12px;padding:6px 14px;border-radius:20px;z-index:95}
+#virtual-cursor{display:none;position:fixed;left:50%;top:50%;width:24px;height:24px;pointer-events:none;z-index:100;filter:drop-shadow(0 2px 3px rgba(0,0,0,.9))}
+</style>
+</head>
+<body>
+
+<div id="portal-screen">
+  <div class="navbar">
+    <div class="brand"><div class="brand-logo">⛏</div><div>MY<span>CUBE</span></div></div>
+    <div class="online-pill"><div class="dot"></div><span>Версия 26.2 • Онлайн</span></div>
+  </div>
+  <div class="portal-grid">
+    <div class="panel">
+      <div class="panel-title">Профиль игрока</div>
+      <div class="skin-box">
+        <canvas id="skin-preview" width="8" height="8"></canvas>
+        <div>
+          <div style="font-size:13px;font-weight:700" id="display-nick">Steve</div>
+          <label class="upload-skin-btn">📁 Загрузить скин (.png)<input type="file" id="skin-upload" accept="image/png" style="display:none"></label>
+        </div>
+      </div>
+      <div class="input-group">
+        <label>Твой никнейм в игре:</label>
+        <input type="text" id="player-nick" class="text-input" maxlength="16" placeholder="Введи ник...">
+      </div>
+      <div class="friend-box">
+        <label style="font-size:12px;color:#94a3b8;font-weight:700">🤝 Код друга (Shared World):</label>
+        <div class="friend-row">
+          <input type="text" id="friend-code" class="text-input" placeholder="Вставь или запиши код...">
+          <button class="copy-btn" id="copy-code-btn">Копия</button>
+        </div>
+      </div>
+      <a class="ru-download-link" href="ru_pack.zip" download="ru_pack.zip">📥 1. Скачать русификатор (ru_pack.zip)</a>
+      <button class="ru-helper-btn" id="ru-setup-btn" onclick="openRuSetup()">🇷🇺 2. Установить русский язык в игре</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Выбор режима игры</div>
+      <div class="modes-list">
+        <div class="mode-card">
+          <div class="mode-info"><h3>Одиночная игра <span class="tag">Vanilla 26.2</span></h3><p>Выживание, творческий режим и строительство с оптимизацией 20 TPS.</p></div>
+          <button class="play-card-btn" onclick="launchGame()">▶ ИГРАТЬ</button>
+        </div>
+        <div class="mode-card">
+          <div class="mode-info"><h3>Сетевая игра с другом <span class="tag">Shared World</span></h3><p>Нажми в мире <b>ESC → Invite</b>, отправь код другу и играйте вместе по сети.</p></div>
+          <button class="play-card-btn" onclick="launchGame()">▶ ВОЙТИ</button>
+        </div>
+        <div class="mode-card">
+          <div class="mode-info"><h3>Строительство и Песочница <span class="tag gold">Creative</span></h3><p>Бесконечные ресурсы, полёт и все блоки версии 26.2.</p></div>
+          <button class="play-card-btn" onclick="launchGame()">▶ ЗАПУСК</button>
+        </div>
+      </div>
+      <div id="preload-status">Кэширование файлов игры в фоне...</div>
+    </div>
+  </div>
+</div>
+
+<div id="loading-overlay">
+  <div class="spinner"></div>
+  <div style="font-weight:700;font-size:16px">Запуск WASM-движка Minecraft...</div>
+</div>
+
+<div id="game-container">
+  <iframe id="game-frame" allowfullscreen></iframe>
+  <div id="look-zone"></div>
+
+  <div id="hotbar-overlay" class="hud-element">
+    <div class="hb-slot" data-slot="1"></div><div class="hb-slot" data-slot="2"></div><div class="hb-slot" data-slot="3"></div>
+    <div class="hb-slot" data-slot="4"></div><div class="hb-slot" data-slot="5"></div><div class="hb-slot" data-slot="6"></div>
+    <div class="hb-slot" data-slot="7"></div><div class="hb-slot" data-slot="8"></div><div class="hb-slot" data-slot="9"></div>
+  </div>
+
+  <svg id="virtual-cursor" viewBox="0 0 24 24">
+    <path fill="#ffffff" stroke="#000000" stroke-width="1.8" d="M3 2 L3 20 L8.5 15 L12.5 22 L15.5 20.5 L11.5 13.5 L19 13.5 Z"/>
+  </svg>
+
+  <div class="mj-btn" id="btn-toggle-hud">👁</div>
+
+  <div class="top-bar hud-element">
+    <div class="mj-btn top-btn" id="btn-esc">ESC</div>
+    <div class="mj-btn top-btn" id="btn-f5">F5</div>
+    <div class="mj-btn top-btn" id="btn-f3">F3</div>
+    <div class="mj-btn top-btn" id="btn-tab">TAB</div>
+    <div class="mj-btn top-btn" id="btn-chat">ЧАТ</div>
+    <div class="mj-btn top-btn" id="btn-mouse">🖱 МЫШЬ</div>
+    <div class="mj-btn top-btn" id="btn-fs">⛶</div>
+    <div class="mj-btn top-btn" id="btn-settings">⚙</div>
+  </div>
+
+  <div id="edit-banner">Перетащи кнопки пальцем • Нажми сюда, чтобы сохранить</div>
+
+  <div id="settings-modal">
+    <div class="modal-header">
+      <span class="modal-title">⚙ Параметры, TPS и вид HUD</span>
+      <button class="close-modal" id="btn-close-modal">✕</button>
+    </div>
+
+    <div class="section-label">Производительность и чёткость мобов</div>
+    <div class="layout-actions" style="margin-bottom:6px;margin-top:0">
+      <div class="action-pill active-mode" id="perf-fast-btn">⚡ 20 TPS (MojLauncher)</div>
+      <div class="action-pill" id="perf-hd-btn">✨ HD Чёткость</div>
+    </div>
+    <div class="action-pill boost-btn" id="btn-boost-tps">🧹 Убрать лаги мобов в мире (Оптимизировать TPS)</div>
+
+    <div class="section-label">Тип управления (2 раздельных профиля)</div>
+    <div class="layout-actions" style="margin-bottom:10px;margin-top:0">
+      <div class="action-pill active-mode" id="mode-joystick-btn">🕹 Джойстик</div>
+      <div class="action-pill" id="mode-dpad-btn">✚ Крестовина</div>
+    </div>
+
+    <div class="section-label">Параметры управления</div>
+    <div class="slider-row">
+      <div class="slider-top"><span>Чувствительность камеры</span><span id="sens-val">2.4</span></div>
+      <input type="range" id="sens-slider" min="0.6" max="5.0" step="0.2" value="2.4">
+    </div>
+    <div class="slider-row">
+      <div class="slider-top"><span>Размер кнопок</span><span id="scale-val">100%</span></div>
+      <input type="range" id="scale-slider" min="0.7" max="1.4" step="0.05" value="1.0">
+    </div>
+
+    <div class="section-label">Подгонка хотбара (1–9)</div>
+    <div class="slider-row">
+      <div class="slider-top"><span>Ширина полосы хотбара</span><span id="hbw-val">268 px</span></div>
+      <input type="range" id="hbw-slider" min="180" max="520" step="4" value="268">
+    </div>
+    <div class="slider-row">
+      <div class="slider-top"><span>Высота полосы хотбара</span><span id="hbh-val">34 px</span></div>
+      <input type="range" id="hbh-slider" min="24" max="64" step="2" value="34">
+    </div>
+
+    <div class="section-label">Раскладка и сброс</div>
+    <div class="layout-actions">
+      <div class="action-pill" id="q-f1">F1 (Скрыть HUD)</div>
+      <div class="action-pill" id="btn-edit-layout">✎ Двигать кнопки</div>
+      <div class="action-pill" id="btn-reset-layout">↺ Сброс</div>
+    </div>
+    <div class="action-pill exit-portal" id="btn-back-portal">🏠 Выйти в главное меню портала</div>
+  </div>
+
+  <div class="mj-btn hud-element draggable-control" id="btn-q">Q</div>
+  <div class="mj-btn hud-element draggable-control" id="btn-sprint">БЕГ</div>
+
+  <div id="joy-base" class="hud-element draggable-control"><div id="joy-stick"></div></div>
+
+  <div id="dpad-container" class="hud-element draggable-control">
+    <div class="dpad-btn" id="dp-up">▲</div>
+    <div class="dpad-btn" id="dp-down">▼</div>
+    <div class="dpad-btn" id="dp-left">◀</div>
+    <div class="dpad-btn" id="dp-right">▶</div>
+  </div>
+  <div class="mj-btn hud-element draggable-control" id="dp-center">SHIFT</div>
+
+  <div class="mj-btn hud-element draggable-control" id="btn-atk">ЛОМАТЬ<br>(ЛКМ)</div>
+  <div class="mj-btn hud-element draggable-control" id="btn-use">СТАВИТЬ<br>(ПКМ)</div>
+  <div class="mj-btn hud-element draggable-control" id="btn-jump">⬆</div>
+  <div class="mj-btn hud-element draggable-control" id="btn-sneak">SHIFT</div>
+  <div class="mj-btn hud-element draggable-control" id="btn-inv">••• (E)</div>
+</div>
+
+<script>
+const nickInput=document.getElementById('player-nick'),displayNick=document.getElementById('display-nick'),skinPreview=document.getElementById('skin-preview'),skinCtx=skinPreview.getContext('2d'),friendCodeInput=document.getElementById('friend-code'),ruSetupBtn=document.getElementById('ru-setup-btn');
+let isGameRunning=false;
+
+window.addEventListener('beforeunload',e=>{if(isGameRunning){e.preventDefault();e.returnValue=''}});
+
+if(localStorage.getItem('mc_ru_installed')==='1'){ruSetupBtn.classList.add('done');ruSetupBtn.textContent='✓ Русификатор настроен (нажми для повторной установки)'}
+
+function openRuSetup(){
+  if(confirm('1. Сначала нажми кнопку "Скачать русификатор (ru_pack.zip)" выше.\n2. Сейчас откроется чистый клиент (game.html).\n3. Зайди в Options -> Resource Packs -> Import Pack и выбери скачанный ru_pack.zip.\n4. Перенеси пак вправо (▶), нажми Done и вернись назад.\n\nОткрыть game.html?')){
+    localStorage.setItem('mc_ru_installed','1');
+    window.location.href='game.html';
+  }
+}
+
+function drawDefaultHead(){
+  skinCtx.fillStyle='#b58667';skinCtx.fillRect(0,0,8,8);
+  skinCtx.fillStyle='#3b2718';skinCtx.fillRect(0,0,8,2);
+  skinCtx.fillStyle='#ffffff';skinCtx.fillRect(1,4,2,1);skinCtx.fillRect(5,4,2,1);
+  skinCtx.fillStyle='#493896';skinCtx.fillRect(2,4,1,1);skinCtx.fillRect(5,4,1,1);
+  skinCtx.fillStyle='#6b4226';skinCtx.fillRect(3,6,2,1);
+}
+
+function renderSkinFromDataUrl(url){
+  const img=new Image();
+  img.onload=()=>{skinCtx.clearRect(0,0,8,8);skinCtx.drawImage(img,8,8,8,8,0,0,8,8);skinCtx.drawImage(img,40,8,8,8,0,0,8,8)};
+  img.src=url;
+}
+
+const savedNick=localStorage.getItem('mc_portal_nick')||'Player_'+Math.floor(100+Math.random()*899);
+nickInput.value=savedNick;displayNick.textContent=savedNick;
+const savedSkin=localStorage.getItem('mc_portal_skin');
+if(savedSkin)renderSkinFromDataUrl(savedSkin);else drawDefaultHead();
+
+nickInput.addEventListener('input',()=>{const v=nickInput.value.trim()||'Steve';displayNick.textContent=v;localStorage.setItem('mc_portal_nick',v)});
+document.getElementById('skin-upload').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=ev=>{localStorage.setItem('mc_portal_skin',ev.target.result);renderSkinFromDataUrl(ev.target.result)};r.readAsDataURL(f);
+});
+
+friendCodeInput.value=localStorage.getItem('mc_friend_code')||'';
+friendCodeInput.addEventListener('input',()=>localStorage.setItem('mc_friend_code',friendCodeInput.value.trim()));
+document.getElementById('copy-code-btn').addEventListener('click',()=>{
+  if(!friendCodeInput.value)return;
+  navigator.clipboard?.writeText(friendCodeInput.value);
+  const b=document.getElementById('copy-code-btn');b.textContent='✓ ОК';setTimeout(()=>b.textContent='Копия',1200);
+});
+
+const portalScreen=document.getElementById('portal-screen'),gameContainer=document.getElementById('game-container'),loadingOverlay=document.getElementById('loading-overlay'),frame=document.getElementById('game-frame'),lookZone=document.getElementById('look-zone'),cursorEl=document.getElementById('virtual-cursor'),preloadStatus=document.getElementById('preload-status'),hotbarOverlay=document.getElementById('hotbar-overlay'),settingsModal=document.getElementById('settings-modal'),editBanner=document.getElementById('edit-banner'),joyBase=document.getElementById('joy-base'),joyStick=document.getElementById('joy-stick'),dpadContainer=document.getElementById('dpad-container'),dpCenterBtn=document.getElementById('dp-center'),sneakBtn=document.getElementById('btn-sneak'),sprintBtn=document.getElementById('btn-sprint');
+
+let preloadedBlobUrl=null;
+fetch('game.html').then(r=>r.blob()).then(b=>{
+  preloadedBlobUrl=URL.createObjectURL(new Blob([b],{type:'text/html'}));
+  preloadStatus.style.color='#4ade80';preloadStatus.textContent='✓ Клиент загружен в память — старт будет максимально быстрым!';
+}).catch(()=>{preloadStatus.textContent='Готово к запуску'});
+
+let mouseMode=false,hudHidden=false,editMode=false,sneakLocked=false,sprintLocked=false;
+let curX=window.innerWidth/2,curY=window.innerHeight/2;
+let lookSensitivity=parseFloat(localStorage.getItem('mc_sens'))||2.4;
+let hudScale=parseFloat(localStorage.getItem('mc_scale'))||1.0;
+let hbWidth=parseInt(localStorage.getItem('mc_hbw'),10)||268;
+let hbHeight=parseInt(localStorage.getItem('mc_hbh'),10)||34;
+let moveControlMode=localStorage.getItem('mc_move_mode')||'joystick';
+let perfMode=localStorage.getItem('mc_perf_mode')||'fast';
+let calibTimer=null,cachedCanvas=null,cachedDoc=null,cachedWin=null;
+
+function applyPerfMode(mode){
+  perfMode=mode;
+  localStorage.setItem('mc_perf_mode',mode);
+  document.getElementById('perf-fast-btn').classList.toggle('active-mode',mode==='fast');
+  document.getElementById('perf-hd-btn').classList.toggle('active-mode',mode==='hd');
+  if(cachedWin){
+    try{
+      Object.defineProperty(cachedWin,'devicePixelRatio',{get:()=>mode==='fast'?1.0:Math.min(window.devicePixelRatio||1.5,1.75),configurable:true});
+      cachedWin.dispatchEvent(new Event('resize'));
+    }catch(e){}
+  }
+}
+document.getElementById('perf-fast-btn').addEventListener('click',()=>applyPerfMode('fast'));
+document.getElementById('perf-hd-btn').addEventListener('click',()=>applyPerfMode('hd'));
+
+function applyProfilePositions(mode){
+  document.querySelectorAll('.draggable-control').forEach(el=>{
+    el.style.left='';el.style.top='';el.style.right='';el.style.bottom='';
+  });
+  try{
+    const key=mode==='dpad'?'mc_hud_pos_dpad':'mc_hud_pos_joystick';
+    const savedPos=JSON.parse(localStorage.getItem(key)||'{}');
+    for(const[id,c]of Object.entries(savedPos)){
+      const el=document.getElementById(id);
+      if(el&&c){el.style.left=c.left;el.style.top=c.top;el.style.right='auto';el.style.bottom='auto'}
+    }
+  }catch(e){}
+}
+
+function setMoveControlMode(mode){
+  moveControlMode=mode;
+  localStorage.setItem('mc_move_mode',mode);
+  const isDpad=mode==='dpad';
+  joyBase.style.display=isDpad?'none':'block';
+  dpadContainer.style.display=isDpad?'block':'none';
+  dpCenterBtn.style.display=isDpad?'flex':'none';
+  sneakBtn.style.display=isDpad?'none':'flex';
+  document.getElementById('mode-joystick-btn').classList.toggle('active-mode',!isDpad);
+  document.getElementById('mode-dpad-btn').classList.toggle('active-mode',isDpad);
+  applyProfilePositions(mode);
+}
+
+document.getElementById('mode-joystick-btn').addEventListener('click',()=>setMoveControlMode('joystick'));
+document.getElementById('mode-dpad-btn').addEventListener('click',()=>setMoveControlMode('dpad'));
+
+function applySavedSettings(){
+  document.documentElement.style.setProperty('--hud-scale',hudScale);
+  document.documentElement.style.setProperty('--hb-width',hbWidth+'px');
+  document.documentElement.style.setProperty('--hb-height',hbHeight+'px');
+  document.getElementById('sens-slider').value=lookSensitivity;document.getElementById('sens-val').textContent=lookSensitivity.toFixed(1);
+  document.getElementById('scale-slider').value=hudScale;document.getElementById('scale-val').textContent=Math.round(hudScale*100)+'%';
+  document.getElementById('hbw-slider').value=hbWidth;document.getElementById('hbw-val').textContent=hbWidth+' px';
+  document.getElementById('hbh-slider').value=hbHeight;document.getElementById('hbh-val').textContent=hbHeight+' px';
+  applyPerfMode(perfMode);
+  setMoveControlMode(moveControlMode);
+}
+applySavedSettings();
+
+function showHotbarCalibration(){hotbarOverlay.classList.add('calibrating');clearTimeout(calibTimer);calibTimer=setTimeout(()=>hotbarOverlay.classList.remove('calibrating'),1200)}
+document.getElementById('sens-slider').addEventListener('input',e=>{lookSensitivity=parseFloat(e.target.value);document.getElementById('sens-val').textContent=lookSensitivity.toFixed(1);localStorage.setItem('mc_sens',lookSensitivity)});
+document.getElementById('scale-slider').addEventListener('input',e=>{hudScale=parseFloat(e.target.value);document.documentElement.style.setProperty('--hud-scale',hudScale);document.getElementById('scale-val').textContent=Math.round(hudScale*100)+'%';localStorage.setItem('mc_scale',hudScale)});
+document.getElementById('hbw-slider').addEventListener('input',e=>{hbWidth=parseInt(e.target.value,10);document.documentElement.style.setProperty('--hb-width',hbWidth+'px');document.getElementById('hbw-val').textContent=hbWidth+' px';localStorage.setItem('mc_hbw',hbWidth);showHotbarCalibration()});
+document.getElementById('hbh-slider').addEventListener('input',e=>{hbHeight=parseInt(e.target.value,10);document.documentElement.style.setProperty('--hb-height',hbHeight+'px');document.getElementById('hbh-val').textContent=hbHeight+' px';localStorage.setItem('mc_hbh',hbHeight);showHotbarCalibration()});
+
+function toggleEditMode(force){
+  editMode=typeof force==='boolean'?force:!editMode;
+  gameContainer.classList.toggle('edit-mode',editMode);
+  document.getElementById('btn-edit-layout').classList.toggle('editing',editMode);
+  editBanner.style.display=editMode?'block':'none';
+  if(editMode)settingsModal.style.display='none';
+}
+
+document.querySelectorAll('.draggable-control').forEach(el=>{
+  let sx=0,sy=0,ol=0,ot=0;
+  el.addEventListener('touchstart',e=>{if(!editMode)return;e.preventDefault();e.stopPropagation();const r=el.getBoundingClientRect();sx=e.touches[0].clientX;sy=e.touches[0].clientY;ol=r.left;ot=r.top;el.style.right='auto';el.style.bottom='auto';el.style.left=ol+'px';el.style.top=ot+'px'},{passive:false});
+  el.addEventListener('touchmove',e=>{if(!editMode)return;e.preventDefault();e.stopPropagation();el.style.left=Math.max(0,Math.min(window.innerWidth-36,ol+e.touches[0].clientX-sx))+'px';el.style.top=Math.max(0,Math.min(window.innerHeight-36,ot+e.touches[0].clientY-sy))+'px'},{passive:false});
+  el.addEventListener('touchend',e=>{if(!editMode)return;e.preventDefault();e.stopPropagation();const key=moveControlMode==='dpad'?'mc_hud_pos_dpad':'mc_hud_pos_joystick';const p=JSON.parse(localStorage.getItem(key)||'{}');p[el.id]={left:el.style.left,top:el.style.top};localStorage.setItem(key,JSON.stringify(p))},{passive:false});
+});
+
+function toggleFullscreen(){if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen().catch(()=>{})}
+function toggleHudVisibility(){hudHidden=!hudHidden;gameContainer.classList.toggle('hud-hidden',hudHidden);const b=document.getElementById('btn-toggle-hud');b.textContent=hudHidden?'⌨':'👁';b.classList.toggle('active',hudHidden);if(hudHidden)settingsModal.style.display='none'}
+
+function returnToPortal(){
+  if(!confirm('Вернуться в главное меню портала? Убедись, что ты сохранил мир.'))return;
+  isGameRunning=false;settingsModal.style.display='none';
+  if(mouseMode)toggleMouseMode();if(editMode)toggleEditMode(false);
+  frame.src='about:blank';cachedCanvas=null;cachedDoc=null;cachedWin=null;
+  gameContainer.style.display='none';portalScreen.style.display='block';
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+}
+
+function launchGame(){
+  const nick=nickInput.value.trim()||'Steve';
+  try{localStorage.setItem('_eaglercraftX.p',JSON.stringify({username:nick}))}catch(e){}
+  isGameRunning=true;portalScreen.style.display='none';loadingOverlay.style.display='flex';gameContainer.style.display='block';
+  if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
+  frame.src=preloadedBlobUrl||'game.html';
+
+  function initHook(){
+    if(!isGameRunning)return;
+    try{
+      const win=frame.contentWindow,doc=frame.contentDocument;
+      if(!win||!doc){requestAnimationFrame(initHook);return}
+      cachedWin=win;cachedDoc=doc;
+
+      if(!win._perfPatched){
+        Object.defineProperty(win,'devicePixelRatio',{get:()=>perfMode==='fast'?1.0:Math.min(window.devicePixelRatio||1.5,1.75),configurable:true});
+        const origGetCtx=win.HTMLCanvasElement.prototype.getContext;
+        win.HTMLCanvasElement.prototype.getContext=function(type,attrs){
+          if(type==='webgl'||type==='webgl2'){
+            attrs=Object.assign({},attrs,{antialias:false,powerPreference:'high-performance',desynchronized:true});
+          }
+          return origGetCtx.call(this,type,attrs);
+        };
+        win._perfPatched=true;
+      }
+
+      if(!win._blurBlocked){
+        const sb=e=>{e.stopImmediatePropagation();e.preventDefault()};
+        win.addEventListener('blur',sb,true);doc.addEventListener('blur',sb,true);doc.addEventListener('focusout',sb,true);win._blurBlocked=true;
+      }
+      if(doc.head&&!doc.getElementById('hide-native-hud')){
+        const s=doc.createElement('style');s.id='hide-native-hud';
+        s.textContent='body>div:not(#game_frame),button,.touch-control,[id*="touch"],[class*="touch"]{display:none!important;opacity:0!important;pointer-events:none!important}canvas{display:block!important;width:100%!important;height:100%!important;outline:none!important;image-rendering:pixelated!important}';
+        doc.head.appendChild(s);
+      }
+      const c=doc.querySelector('canvas');
+      if(c){
+        cachedCanvas=c;c.tabIndex=1;
+        Object.defineProperty(doc,'pointerLockElement',{get:()=>mouseMode?null:c,configurable:true});
+        c.requestPointerLock=()=>{if(!mouseMode)doc.dispatchEvent(new Event('pointerlockchange'))};
+        loadingOverlay.style.display='none';return;
+      }
+    }catch(e){}
+    requestAnimationFrame(initHook);
+  }
+  requestAnimationFrame(initHook);
+}
+
+const keyMap={KeyW:87,KeyA:65,KeyS:83,KeyD:68,Space:32,ShiftLeft:16,ControlLeft:17,KeyE:69,KeyQ:81,Escape:27,Enter:13,F1:112,F3:114,F5:116,Tab:9,KeyT:84,Digit1:49,Digit2:50,Digit3:51,Digit4:52,Digit5:53,Digit6:54,Digit7:55,Digit8:56,Digit9:57};
+const pressedKeys=new Set();
+
+function setKey(code,isDown){
+  if(editMode||!cachedCanvas||!cachedDoc)return;
+  if(isDown&&pressedKeys.has(code))return;
+  if(!isDown&&!pressedKeys.has(code))return;
+  if(isDown)pressedKeys.add(code);else pressedKeys.delete(code);
+  const kc=keyMap[code]||0;
+  let ch=code;if(code.startsWith('Key'))ch=code.replace('Key','').toLowerCase();else if(code.startsWith('Digit'))ch=code.replace('Digit','');
+  const ev=new KeyboardEvent(isDown?'keydown':'keyup',{code,key:ch,keyCode:kc,which:kc,shiftKey:sneakLocked,ctrlKey:sprintLocked,bubbles:true,cancelable:true});
+  cachedCanvas.dispatchEvent(ev);cachedDoc.dispatchEvent(ev);
+}
+function tapKey(code){setKey(code,true);setTimeout(()=>setKey(code,false),45)}
+
+function runChatCommand(cmd){
+  if(!cachedCanvas||!cachedDoc)return;
+  tapKey('KeyT');
+  setTimeout(()=>{
+    for(const char of cmd){
+      const ev=new KeyboardEvent('keypress',{key:char,charCode:char.charCodeAt(0),keyCode:char.charCodeAt(0),bubbles:true});
+      cachedCanvas.dispatchEvent(ev);
+      cachedDoc.dispatchEvent(ev);
+    }
+    setTimeout(()=>tapKey('Enter'),60);
+  },120);
+}
+
+document.getElementById('btn-boost-tps').addEventListener('click',()=>{
+  settingsModal.style.display='none';
+  if(mouseMode)toggleMouseMode();
+  runChatCommand('/gamerule randomTickSpeed 1');
+  setTimeout(()=>runChatCommand('/gamerule maxEntityCramming 6'),450);
+  setTimeout(()=>runChatCommand('/kill @e[type=!player,type=!item,type=!villager,distance=32..]'),900);
+});
+
+document.querySelectorAll('.hb-slot').forEach(s=>{
+  s.addEventListener('touchstart',e=>{if(editMode)return;e.preventDefault();e.stopPropagation();tapKey('Digit'+s.getAttribute('data-slot'))},{passive:false});
+});
+
+function sendMouse(type,button=0,dx=0,dy=0){
+  if(editMode||!cachedCanvas)return;
+  const ev=new MouseEvent(type,{bubbles:true,cancelable:true,view:cachedWin,clientX:Math.round(curX),clientY:Math.round(curY),movementX:Math.round(dx),movementY:Math.round(dy),button,buttons:type==='mouseup'?0:(button===2?2:1),shiftKey:sneakLocked,ctrlKey:sprintLocked});
+  cachedCanvas.dispatchEvent(ev);
+}
+
+function updateCursorPos(){cursorEl.style.left=curX+'px';cursorEl.style.top=curY+'px'}
+function toggleMouseMode(){
+  mouseMode=!mouseMode;const b=document.getElementById('btn-mouse');
+  if(mouseMode){curX=window.innerWidth/2;curY=window.innerHeight/2;updateCursorPos();cursorEl.style.display='block';b.classList.add('active');hotbarOverlay.style.pointerEvents='none'}
+  else{cursorEl.style.display='none';b.classList.remove('active');hotbarOverlay.style.pointerEvents='auto'}
+  if(cachedDoc)cachedDoc.dispatchEvent(new Event('pointerlockchange'));
+}
+
+let lookId=null,lx=0,ly=0;
+lookZone.addEventListener('touchstart',e=>{if(!editMode&&lookId===null&&e.changedTouches.length>0){const t=e.changedTouches[0];lookId=t.identifier;lx=t.clientX;ly=t.clientY}},{passive:true});
+lookZone.addEventListener('touchmove',e=>{
+  if(editMode)return;
+  for(let t of e.changedTouches){if(t.identifier===lookId){
+    const dx=(t.clientX-lx)*(mouseMode?1.3:lookSensitivity),dy=(t.clientY-ly)*(mouseMode?1.3:lookSensitivity);lx=t.clientX;ly=t.clientY;
+    if(mouseMode){curX=Math.max(0,Math.min(window.innerWidth,curX+dx));curY=Math.max(0,Math.min(window.innerHeight,curY+dy));updateCursorPos()}
+    sendMouse('mousemove',0,dx,dy);break;
+  }}
+},{passive:true});
+lookZone.addEventListener('touchend',e=>{for(let t of e.changedTouches)if(t.identifier===lookId){lookId=null;break}},{passive:true});
+
+let joyId=null,jcx=0,jcy=0;
+joyBase.addEventListener('touchstart',e=>{if(editMode)return;e.stopPropagation();if(joyId===null){const r=joyBase.getBoundingClientRect();jcx=r.left+r.width/2;jcy=r.top+r.height/2;joyId=e.changedTouches[0].identifier;updJoy(e.changedTouches[0])}},{passive:true});
+joyBase.addEventListener('touchmove',e=>{if(editMode)return;e.stopPropagation();for(let t of e.changedTouches)if(t.identifier===joyId){updJoy(t);break}},{passive:true});
+joyBase.addEventListener('touchend',e=>{if(editMode)return;for(let t of e.changedTouches)if(t.identifier===joyId){joyId=null;joyStick.style.left='35px';joyStick.style.top='35px';setKey('KeyW',false);setKey('KeyS',false);setKey('KeyA',false);setKey('KeyD',false);if(!sprintLocked)setKey('ControlLeft',false);break}},{passive:true});
+
+function updJoy(t){
+  let dx=t.clientX-jcx,dy=t.clientY-jcy,d=Math.hypot(dx,dy);
+  if(d>42){dx=(dx/d)*42;dy=(dy/d)*42}
+  joyStick.style.left=(35+dx)+'px';joyStick.style.top=(35+dy)+'px';
+  setKey('KeyW',dy<-14);setKey('KeyS',dy>14);setKey('KeyA',dx<-14);setKey('KeyD',dx>14);
+  if(dy<-36)setKey('ControlLeft',true);else if(!sprintLocked)setKey('ControlLeft',false);
+}
+
+function onSafeTouch(el,onD,onU){
+  el.addEventListener('touchstart',e=>{if(editMode&&el.classList.contains('draggable-control'))return;e.preventDefault();e.stopPropagation();if(onD)onD()},{passive:false});
+  el.addEventListener('touchend',e=>{if(editMode&&el.classList.contains('draggable-control'))return;e.preventDefault();e.stopPropagation();if(onU)onU()},{passive:false});
+  el.addEventListener('touchcancel',e=>{if(editMode&&el.classList.contains('draggable-control'))return;e.preventDefault();e.stopPropagation();if(onU)onU()},{passive:false});
+}
+
+function bindKeyBtn(id,code){onSafeTouch(document.getElementById(id),()=>setKey(code,true),()=>setKey(code,false))}
+
+bindKeyBtn('dp-up','KeyW');bindKeyBtn('dp-down','KeyS');bindKeyBtn('dp-left','KeyA');bindKeyBtn('dp-right','KeyD');
+bindKeyBtn('btn-jump','Space');bindKeyBtn('btn-f5','F5');bindKeyBtn('btn-f3','F3');bindKeyBtn('btn-tab','Tab');bindKeyBtn('btn-q','KeyQ');bindKeyBtn('btn-chat','KeyT');
+
+onSafeTouch(document.getElementById('btn-esc'),()=>{setKey('Escape',true);if(!mouseMode)toggleMouseMode()},()=>setKey('Escape',false));
+onSafeTouch(document.getElementById('btn-inv'),()=>{setKey('KeyE',true);if(!mouseMode)toggleMouseMode()},()=>setKey('KeyE',false));
+onSafeTouch(document.getElementById('btn-mouse'),()=>toggleMouseMode());
+onSafeTouch(document.getElementById('btn-fs'),()=>toggleFullscreen());
+onSafeTouch(document.getElementById('btn-toggle-hud'),()=>toggleHudVisibility());
+
+onSafeTouch(document.getElementById('btn-settings'),()=>{const o=settingsModal.style.display==='block';settingsModal.style.display=o?'none':'block';if(o)hotbarOverlay.classList.remove('calibrating')});
+document.getElementById('btn-close-modal').addEventListener('click',()=>{settingsModal.style.display='none';hotbarOverlay.classList.remove('calibrating')});
+document.getElementById('q-f1').addEventListener('click',()=>{tapKey('F1');settingsModal.style.display='none'});
+document.getElementById('btn-edit-layout').addEventListener('click',()=>toggleEditMode(true));
+editBanner.addEventListener('click',()=>toggleEditMode(false));
+document.getElementById('btn-back-portal').addEventListener('click',returnToPortal);
+
+function resetAllHudSettings(){
+  ['mc_hud_pos','mc_hud_pos_joystick','mc_hud_pos_dpad','mc_sens','mc_scale','mc_hbw','mc_hbh','mc_move_mode','mc_perf_mode'].forEach(k=>localStorage.removeItem(k));
+  lookSensitivity=2.4;hudScale=1.0;hbWidth=268;hbHeight=34;moveControlMode='joystick';perfMode='fast';
+  applySavedSettings();
+  hotbarOverlay.classList.remove('calibrating');
+  alert('✓ Все настройки управления и расположение кнопок сброшены до значений по умолчанию!');
+}
+document.getElementById('btn-reset-layout').addEventListener('click',resetAllHudSettings);
+
+function toggleSneak(){
+  sneakLocked=!sneakLocked;
+  setKey('ShiftLeft',sneakLocked);
+  sneakBtn.classList.toggle('active',sneakLocked);
+  dpCenterBtn.classList.toggle('active',sneakLocked);
+}
+onSafeTouch(sneakBtn,toggleSneak);
+onSafeTouch(dpCenterBtn,toggleSneak);
+
+onSafeTouch(sprintBtn,()=>{sprintLocked=!sprintLocked;setKey('ControlLeft',sprintLocked);sprintBtn.classList.toggle('active',sprintLocked)});
+
+function bindMouseBtn(id,btn){onSafeTouch(document.getElementById(id),()=>sendMouse('mousedown',btn),()=>{sendMouse('mouseup',btn);sendMouse('click',btn)})}
+bindMouseBtn('btn-atk',0);
+bindMouseBtn('btn-use',2);
+</script>
+</body>
+</html>
